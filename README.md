@@ -170,51 +170,8 @@ npm run dev
 
 ---
 
-## 🌐 Deployment
 
-### Backend – Render / Railway
 
-1. Create a new web service pointing to `server/`
-2. Set all environment variables from `server/.env`
-3. Set build command: `npm install`
-4. Set start command: `npm start`
 
-### Frontend – Vercel
 
-1. Import the `client/` folder
-2. Set `VITE_API_BASE_URL=https://your-backend.render.com/api`
-3. Build command: `npm run build`
-4. Output dir: `dist`
 
-### MongoDB Atlas
-
-1. Create a free cluster at https://cloud.mongodb.com
-2. Whitelist `0.0.0.0/0` for Render/Railway IPs
-3. Copy the connection string into `MONGO_URI`
-
----
-
-## 💡 Git Commit Guide
-
-```bash
-# After Module 1 (Setup)
-git init && git add . && git commit -m "feat: initial project setup – Vite client + Express server"
-
-# After Module 2-3 (Auth)
-git add . && git commit -m "feat: JWT authentication – register, login, protected routes"
-
-# After Module 4-5 (Extraction + AI)
-git add . && git commit -m "feat: content extraction (PDF/DOCX/TXT/URL) + Gemini AI generation"
-
-# After Module 6 (Quiz CRUD)
-git add . && git commit -m "feat: quiz CRUD, submission scoring, dashboard stats API"
-
-# After all pages
-git add . && git commit -m "feat: all frontend pages – create quiz, attempt, result, dashboard, history, profile"
-```
-
----
-
-## 📄 License
-
-MIT
