@@ -20,7 +20,7 @@ app.use(morgan(process.env.NODE_ENV === 'development' ? 'dev' : 'combined'));
 // ─── CORS ─────────────────────────────────────────────────────
 app.use(cors({
   origin: [
-    'http://localhost:5173',
+    'https://smart-quiz-r1ue.vercel.app',
     'http://localhost:5173',
   ],
   credentials: true,
