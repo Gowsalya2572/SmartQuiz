@@ -10,26 +10,12 @@ export const authService = {
 };
 
 // ─── Extraction ──────────────────────────────────────────────────
-// export const extractionService = {
-//   uploadFile: (formData) =>
-//     api.post('/extract/file', formData, {
-//       headers: { 'Content-Type': 'multipart/form-data' },
-//       timeout: 120000,
-//     }),
-//   extractUrl: (url) => api.post('/extract/url', { url }),
-// };
-
-
-// ─── Extraction ──────────────────────────────────────────────────
 export const extractionService = {
   uploadFile: (formData) =>
     api.post('/extract/file', formData, {
-      // headers: {
-      //   'Content-Type': undefined,
-      // },
+      headers: { 'Content-Type': 'multipart/form-data' },
       timeout: 120000,
     }),
-
   extractUrl: (url) => api.post('/extract/url', { url }),
 };
 

@@ -35,18 +35,18 @@ const fileFilter = (req, file, cb) => {
   }
 };
 
-// const upload = multer({
-//   storage,
-//   fileFilter,
-//   limits: { fileSize: 10 * 1024 * 1024 },
-// });
-
 const upload = multer({
-  storage: multer.memoryStorage(),
-  limits: {
-    fileSize: 10 * 1024 * 1024, // 10 MB
-  },
+  storage,
+  fileFilter,
+  limits: { fileSize: 10 * 1024 * 1024 },
 });
+
+// const upload = multer({
+//   storage: multer.memoryStorage(),
+//   limits: {
+//     fileSize: 10 * 1024 * 1024, // 10 MB
+//   },
+// });
 
 
 module.exports = upload;
