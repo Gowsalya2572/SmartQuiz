@@ -11,6 +11,7 @@ const LETTERS = ['A', 'B', 'C', 'D'];
 // ── Countdown timer hook ─────────────────────────────────────
 function useTimer(initialSeconds, onExpire) {
   const [seconds, setSeconds] = useState(initialSeconds);
+  const [secondsLeft, setSecondsLeft] = useState(QUESTION_TIME_LIMIT);
 
   useEffect(() => {
     if (seconds <= 0) { onExpire?.(); return; }
@@ -57,16 +58,16 @@ export default function QuizAttemptPage() {
   }, [id]);
 
   // Timer: 2 min per question
-  // const totalSeconds = questions.length * 120;
-  // const handleExpire = useCallback(() => {
-  //   toast('⏰ Time is up! Submitting your answers…', { icon: '⏰' });
-  //   doSubmit();
-  // }, [questions, answers]);
+ const QUESTION_TIME_LIMIT = 120; // 2 minutes
 
-  // const { formatted: timeLeft, seconds } = useTimer(
-  //   questions.length ? totalSeconds : 999999,
-  //   handleExpire
-  // );
+const timeLeft = `${String(Math.floor(secondsLeft / 60)).padStart(2, '0')}:${String(secondsLeft % 60).padStart(2, '0')}`;
+
+const timerColor =
+  secondsLeft <= 30
+    ? 'var(--error)'
+    : secondsLeft <= 60
+    ? 'var(--warning)'
+    : 'var(--success)';
 
   useEffect(() => {
   if (!questions.length || submitting || showConfirm) return;
@@ -80,7 +81,18 @@ export default function QuizAttemptPage() {
   return () => clearInterval(timer);
 }, [current, questions.length, submitting, showConfirm]);
 
-  const timerColor = seconds < 60 ? 'var(--error)' : seconds < 180 ? 'var(--warning)' : 'var(--success)';
+
+ useEffect(() => {
+  if (!questions.length || secondsLeft !== 0 || submitting) return;
+
+  toast('⏰ Time is up for this question!');
+
+  if (current < questions.length - 1) {
+    setCurrent((prev) => prev + 1);
+  } else {
+    doSubmit();
+  }
+}, [secondsLeft, current, questions.length, submitting]);
 
   const doSubmit = async () => {
     if (submitting) return;
