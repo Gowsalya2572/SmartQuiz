@@ -11,7 +11,6 @@ const LETTERS = ['A', 'B', 'C', 'D'];
 // ── Countdown timer hook ─────────────────────────────────────
 function useTimer(initialSeconds, onExpire) {
   const [seconds, setSeconds] = useState(initialSeconds);
-  const [secondsLeft, setSecondsLeft] = useState(QUESTION_TIME_LIMIT);
 
   useEffect(() => {
     if (seconds <= 0) { onExpire?.(); return; }
@@ -31,7 +30,7 @@ function useTimer(initialSeconds, onExpire) {
 export default function QuizAttemptPage() {
   const { id } = useParams();
   const navigate = useNavigate();
-
+ 
   const [quiz, setQuiz]           = useState(null);
   const [questions, setQuestions] = useState([]);
   const [loading, setLoading]     = useState(true);
@@ -40,7 +39,8 @@ export default function QuizAttemptPage() {
   const [showConfirm, setShowConfirm] = useState(false);
   const [submitting, setSubmitting]   = useState(false);
   const [startTime]                   = useState(Date.now());
-
+  const [secondsLeft, setSecondsLeft] = useState(QUESTION_TIME_LIMIT);
+  
   useEffect(() => {
     const load = async () => {
       try {
