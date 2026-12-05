@@ -30,7 +30,7 @@ function useTimer(initialSeconds, onExpire) {
 export default function QuizAttemptPage() {
   const { id } = useParams();
   const navigate = useNavigate();
- 
+
   const [quiz, setQuiz]           = useState(null);
   const [questions, setQuestions] = useState([]);
   const [loading, setLoading]     = useState(true);
@@ -39,8 +39,7 @@ export default function QuizAttemptPage() {
   const [showConfirm, setShowConfirm] = useState(false);
   const [submitting, setSubmitting]   = useState(false);
   const [startTime]                   = useState(Date.now());
-  const [secondsLeft, setSecondsLeft] = useState(QUESTION_TIME_LIMIT);
-  
+
   useEffect(() => {
     const load = async () => {
       try {
@@ -58,41 +57,18 @@ export default function QuizAttemptPage() {
   }, [id]);
 
   // Timer: 2 min per question
- const QUESTION_TIME_LIMIT = 120; // 2 minutes
-
-const timeLeft = `${String(Math.floor(secondsLeft / 60)).padStart(2, '0')}:${String(secondsLeft % 60).padStart(2, '0')}`;
-
-const timerColor =
-  secondsLeft <= 30
-    ? 'var(--error)'
-    : secondsLeft <= 60
-    ? 'var(--warning)'
-    : 'var(--success)';
-
-  useEffect(() => {
-  if (!questions.length || submitting || showConfirm) return;
-
-  setSecondsLeft(QUESTION_TIME_LIMIT);
-
-  const timer = setInterval(() => {
-    setSecondsLeft((prev) => Math.max(prev - 1, 0));
-  }, 1000);
-
-  return () => clearInterval(timer);
-}, [current, questions.length, submitting, showConfirm]);
-
-
- useEffect(() => {
-  if (!questions.length || secondsLeft !== 0 || submitting) return;
-
-  toast('⏰ Time is up for this question!');
-
-  if (current < questions.length - 1) {
-    setCurrent((prev) => prev + 1);
-  } else {
+  const totalSeconds = questions.length * 120;
+  const handleExpire = useCallback(() => {
+    toast('⏰ Time is up! Submitting your answers…', { icon: '⏰' });
     doSubmit();
-  }
-}, [secondsLeft, current, questions.length, submitting]);
+  }, [questions, answers]);
+
+  const { formatted: timeLeft, seconds } = useTimer(
+    questions.length ? totalSeconds : 999999,
+    handleExpire
+  );
+
+  const timerColor = seconds < 60 ? 'var(--error)' : seconds < 180 ? 'var(--warning)' : 'var(--success)';
 
   const doSubmit = async () => {
     if (submitting) return;
