@@ -57,16 +57,28 @@ export default function QuizAttemptPage() {
   }, [id]);
 
   // Timer: 2 min per question
-  const totalSeconds = questions.length * 120;
-  const handleExpire = useCallback(() => {
-    toast('⏰ Time is up! Submitting your answers…', { icon: '⏰' });
-    doSubmit();
-  }, [questions, answers]);
+  // const totalSeconds = questions.length * 120;
+  // const handleExpire = useCallback(() => {
+  //   toast('⏰ Time is up! Submitting your answers…', { icon: '⏰' });
+  //   doSubmit();
+  // }, [questions, answers]);
 
-  const { formatted: timeLeft, seconds } = useTimer(
-    questions.length ? totalSeconds : 999999,
-    handleExpire
-  );
+  // const { formatted: timeLeft, seconds } = useTimer(
+  //   questions.length ? totalSeconds : 999999,
+  //   handleExpire
+  // );
+
+  useEffect(() => {
+  if (!questions.length || submitting || showConfirm) return;
+
+  setSecondsLeft(QUESTION_TIME_LIMIT);
+
+  const timer = setInterval(() => {
+    setSecondsLeft((prev) => Math.max(prev - 1, 0));
+  }, 1000);
+
+  return () => clearInterval(timer);
+}, [current, questions.length, submitting, showConfirm]);
 
   const timerColor = seconds < 60 ? 'var(--error)' : seconds < 180 ? 'var(--warning)' : 'var(--success)';
 
